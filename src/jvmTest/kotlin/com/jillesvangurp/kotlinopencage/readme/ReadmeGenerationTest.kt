@@ -43,7 +43,7 @@ class ReadmeGenerationTest {
                     """.trimIndent(),
                     "text",
                 )
-                +"See [Geocoding](docs/geocoding.md) for search filters, location codes, and request options."
+                +"See [Geocoding](docs/geocoding.md) for search filters and location codes, or [Reverse geocoding](docs/geocoding.md#reverse-geocoding) for labelling a map pin."
             }
             section("Show an event in the venue's time zone") {
                 +"""

@@ -80,7 +80,7 @@ Example output
 Ahoy! Berlin, Wattstraße 11, 13355 Berlin, Germany
 ```
 
-See [Geocoding](docs/geocoding.md) for search filters, location codes, and request options.
+See [Geocoding](docs/geocoding.md) for search filters and location codes, or [Reverse geocoding](docs/geocoding.md#reverse-geocoding) for labelling a map pin.
 
 ## Show an event in the venue's time zone
 

@@ -47,26 +47,49 @@ response.results.forEach { println(it.formatted) }
 Wattstraße 11, 13355 Berlin, Deutschland
 ```
 
-## Find an address near coordinates
+## Reverse geocoding
 
-Pass a string in `latitude, longitude` order. A reverse lookup returns
-up to one match. `distanceFromQ?.meters` gives the distance between the
-requested point and the returned point when OpenCage supplies it.
-[OpenCage reverse geocoding](https://opencagedata.com/reverse-geocoding)
+Use a reverse lookup to label a dropped map pin or turn a GPS fix into
+a nearby address. Call the same `geocode` function with decimal
+coordinates in `latitude, longitude` order. GeoJSON stores positions in
+the opposite order, so use the named coordinate extensions to build `q`.
+[OpenCage reverse geocoding](https://opencagedata.com/api#q-param)
 
 ```kotlin
-val response = client.geocode(q = "52.5412544, 13.3907717")
+val pin = Geometry.Point.of(lat = 52.5412544, lon = 13.3907717)
+val point = checkNotNull(pin.coordinates)
+val response = client.geocode(
+    q = "${point.latitude}, ${point.longitude}",
+    addressOnly = true,
+    language = "de",
+)
 val match = response.results.firstOrNull()
-println(match?.formatted ?: "No match")
-match?.distanceFromQ?.let { println("${it.meters} m from the query") }
+println(match?.formatted ?: "No address found")
+match?.distanceFromQ?.let { println("${it.meters} m from the pin") }
 ```
 
 ```text
 Wattstraße 11, 13355 Berlin, Deutschland
-11 m from the query
+11 m from the pin
 ```
 
-An unmatched query succeeds with an empty list. Use `firstOrNull()` when a match may be absent. [OpenCage no-result responses](https://opencagedata.com/api#no-results)
+A reverse lookup returns up to one result. Its `geometry` describes
+the matched location and can differ from the original point.
+`distanceFromQ?.meters` tells you how far apart the two points are when
+OpenCage supplies the distance. Keep the original coordinates if the
+label is for a pin whose position the user chose.
+[OpenCage reverse response format](https://opencagedata.com/api#reverse-resp)
+
+Use `addressOnly` to prefer an address with fewer place names, or
+`language` to prefer a language. For the nearest road and its driving
+details, see [road annotations](annotations.md#nearest-road-and-driving-information).
+
+## Handle a missing match
+
+Forward and reverse lookups can both return a successful response with
+an empty list. Check `firstOrNull()` before using a result. The request
+below exercises that case.
+[OpenCage no-result responses](https://opencagedata.com/api#no-results)
 
 ```kotlin
 val response = client.geocode(q = "NOWHERE-INTERESTING")
