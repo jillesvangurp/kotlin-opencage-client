@@ -2,9 +2,6 @@ package com.jillesvangurp.kotlinopencage.readme
 
 import com.jillesvangurp.kotlin4example.SourceRepository
 import com.jillesvangurp.kotlinopencage.GeosearchClient
-import com.jillesvangurp.kotlinopencage.OpencageClient
-import com.jillesvangurp.kotlinopencage.getString
-import com.jillesvangurp.kotlinopencage.results
 import java.io.File
 import kotlin.test.Test
 
@@ -38,32 +35,7 @@ class ReadmeGenerationTest {
                     """.trimIndent(),
                     "text",
                 )
-                +"""
-                    Use `countryCode` or `bounds` to restrict forward results and `proximity` to favour nearby matches.
-                    Use `additionalRequestParams` for parameters without a named argument. [Geocoding API reference](https://opencagedata.com/api)
-                """.trimIndent()
-
-                subSection("Responses and annotations") {
-                    +"""
-                        `GeocodeResponse` is a `JsonObject`. Use `response.results` for typed matches or read JSON fields directly.
-                        `response.rate?.remaining` gives the remaining daily quota when OpenCage returns it. Subscription responses omit `rate`.
-                    """.trimIndent()
-                    example(runExample = false, reIndent = false) {
-                        suspend fun printAddressDetails(client: OpencageClient) {
-                            val response = client.geocode("52.5412544, 13.3907717")
-                            val match = response.results.firstOrNull()
-
-                            println(match?.components?.postcode)
-                            println(match?.annotations.getString("timezone", "name"))
-                        }
-                    }
-                    +"""
-                        `geocode` also accepts queries such as `32C-849-5CKC` (DIGIPIN) and `LOCODE:DEBRV` (UN/LOCODE).
-                        Annotations include `digipin`, `nuts`, and `roadInfo` when available.
-                        Set `roadinfo = true` to match the nearest road. Speed limits in `roadInfo` are strings
-                        because OpenCage can return values like `none`.
-                    """.trimIndent()
-                }
+                +"See [Geocoding](docs/geocoding.md) for search filters, location codes, and request options."
             }
             section("Geosearch") {
                 +"""

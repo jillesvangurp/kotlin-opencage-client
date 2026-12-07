@@ -37,3 +37,7 @@ jobs:
       run: './gradlew check'
       env:
         OPENCAGE_KEY: '${{ secrets.OPENCAGE_KEY }}'
+    - name: 'Check generated documentation'
+      run: |
+        git diff --exit-code -- README.md docs
+        test -z "$(git ls-files --others --exclude-standard -- docs)"

@@ -4,6 +4,16 @@
 
 A Kotlin Multiplatform client for [OpenCage](https://opencagedata.com/). Geocode an address, reverse geocode coordinates, or use Geosearch to suggest places and postcodes as a user types.
 
+## Kotlin Multiplatform
+
+Kotlin Multiplatform lets you write location code once in Kotlin and compile it for different platforms.
+
+- In a Compose Multiplatform app, share location search and map-selection logic across iOS, Android, and web.
+- In a Spring backend on the JVM, geocode customer addresses for delivery or show the nearest store.
+- In a web page built with Kotlin/JS or Kotlin/Wasm, add place suggestions to a search field and use the selected result to position the map.
+
+For public apps and websites, keep the geocoding API key on your backend. Your app can call that backend for address lookups and use a separate Geosearch key for browser suggestions.
+
 ## Install
 
 Add these repositories and dependencies to a Kotlin/JVM project using Kotlin 2.4.21 and Java 21 or newer.
@@ -22,9 +32,9 @@ dependencies {
 }
 ```
 
-For a multiplatform project, put the client, JSON, and geometry dependencies in `commonMain`. Add a Ktor HTTP engine for each target that uses the client. Published targets include JVM, JavaScript, Wasm JS, Linux x64 and ARM64, Windows x64, macOS ARM64, and iOS ARM64. [Ktor engine documentation](https://ktor.io/docs/http-client-engines.html)
+For a multiplatform project, put the client, JSON, and geometry dependencies in `commonMain`. Add a Ktor HTTP engine for each target that uses the client. [Supported targets and engine setup](docs/http.md#choose-an-http-engine)
 
-Upgrading from 1.x? See the [2.0 migration notes](https://github.com/jillesvangurp/kotlin-opencage-client/releases/tag/2.0.0#migration-from-1x).
+See the release notes for migration from 1.x. [OpenCage Kotlin client 2.0](https://github.com/jillesvangurp/kotlin-opencage-client/releases/tag/2.0.0)
 
 ## Geocoding
 
@@ -70,28 +80,7 @@ Example output
 Ahoy! Berlin, Wattstraße 11, 13355 Berlin, Germany
 ```
 
-Use `countryCode` or `bounds` to restrict forward results and `proximity` to favour nearby matches.
-Use `additionalRequestParams` for parameters without a named argument. [Geocoding API reference](https://opencagedata.com/api)
-
-### Responses and annotations
-
-`GeocodeResponse` is a `JsonObject`. Use `response.results` for typed matches or read JSON fields directly.
-`response.rate?.remaining` gives the remaining daily quota when OpenCage returns it. Subscription responses omit `rate`.
-
-```kotlin
-suspend fun printAddressDetails(client: OpencageClient) {
-    val response = client.geocode("52.5412544, 13.3907717")
-    val match = response.results.firstOrNull()
-
-    println(match?.components?.postcode)
-    println(match?.annotations.getString("timezone", "name"))
-}
-```
-
-`geocode` also accepts queries such as `32C-849-5CKC` (DIGIPIN) and `LOCODE:DEBRV` (UN/LOCODE).
-Annotations include `digipin`, `nuts`, and `roadInfo` when available.
-Set `roadinfo = true` to match the nearest road. Speed limits in `roadInfo` are strings
-because OpenCage can return values like `none`.
+See [Geocoding](docs/geocoding.md) for search filters, location codes, and request options.
 
 ## Geosearch
 
@@ -119,8 +108,16 @@ Call `search` from a coroutine and debounce input in your UI before sending requ
 Reuse the client across searches and close it when you're done. Use `type = "!village"` to exclude
 villages. The full response is available as `suggestions.raw`.
 
+## Manual
+
+- [Geocoding](docs/geocoding.md) covers forward and reverse lookups, search filters, DIGIPIN, and UN/LOCODE.
+- [Reading results](docs/results.md) covers address fields, coordinates, confidence, metadata, and raw JSON.
+- [Annotations](docs/annotations.md) covers time zones, location codes, and road data.
+- [Geosearch](docs/geosearch.md) covers autocomplete, filtering, and map selection.
+- [HTTP, errors and quotas](docs/http.md) covers platform setup, client lifecycle, failures, and testing.
+
 ## Development
 
 Run the JVM tests that use mocked responses with `./gradlew jvmTest --tests '*ApiContractTest' --tests '*ResponseTest'`. The live tests need a geocoding key in `OPENCAGE_KEY` or an `opencageApiKey` entry in `local.properties`.
 
-Edit the README source and run `./gradlew jvmTest --tests '*ReadmeGenerationTest'` to regenerate this file without an API key. [README source](src/jvmTest/kotlin/com/jillesvangurp/kotlinopencage/readme)
+Regenerate the README and manual with `./gradlew jvmTest --tests '*GenerationTest' --rerun`. Both generators work without an OpenCage API key. [README source](src/jvmTest/kotlin/com/jillesvangurp/kotlinopencage/readme) · [Manual source](src/jvmTest/kotlin/com/jillesvangurp/kotlinopencage/manual)

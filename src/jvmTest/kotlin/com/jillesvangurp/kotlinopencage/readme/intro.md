@@ -2,6 +2,16 @@
 
 A Kotlin Multiplatform client for [OpenCage](https://opencagedata.com/). Geocode an address, reverse geocode coordinates, or use Geosearch to suggest places and postcodes as a user types.
 
+## Kotlin Multiplatform
+
+Kotlin Multiplatform lets you write location code once in Kotlin and compile it for different platforms.
+
+- In a Compose Multiplatform app, share location search and map-selection logic across iOS, Android, and web.
+- In a Spring backend on the JVM, geocode customer addresses for delivery or show the nearest store.
+- In a web page built with Kotlin/JS or Kotlin/Wasm, add place suggestions to a search field and use the selected result to position the map.
+
+For public apps and websites, keep the geocoding API key on your backend. Your app can call that backend for address lookups and use a separate Geosearch key for browser suggestions.
+
 ## Install
 
 Add these repositories and dependencies to a Kotlin/JVM project using Kotlin 2.4.21 and Java 21 or newer.
@@ -20,6 +30,6 @@ dependencies {
 }
 ```
 
-For a multiplatform project, put the client, JSON, and geometry dependencies in `commonMain`. Add a Ktor HTTP engine for each target that uses the client. Published targets include JVM, JavaScript, Wasm JS, Linux x64 and ARM64, Windows x64, macOS ARM64, and iOS ARM64. [Ktor engine documentation](https://ktor.io/docs/http-client-engines.html)
+For a multiplatform project, put the client, JSON, and geometry dependencies in `commonMain`. Add a Ktor HTTP engine for each target that uses the client. [Supported targets and engine setup](docs/http.md#choose-an-http-engine)
 
-Upgrading from 1.x? See the [2.0 migration notes](https://github.com/jillesvangurp/kotlin-opencage-client/releases/tag/2.0.0#migration-from-1x).
+See the release notes for migration from 1.x. [OpenCage Kotlin client 2.0](https://github.com/jillesvangurp/kotlin-opencage-client/releases/tag/2.0.0)
