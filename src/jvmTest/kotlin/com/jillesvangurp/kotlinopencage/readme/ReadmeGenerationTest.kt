@@ -2,6 +2,14 @@ package com.jillesvangurp.kotlinopencage.readme
 
 import com.jillesvangurp.kotlin4example.SourceRepository
 import com.jillesvangurp.kotlinopencage.GeosearchClient
+import com.jillesvangurp.kotlinopencage.OpencageClient
+import com.jillesvangurp.kotlinopencage.getString
+import com.jillesvangurp.kotlinopencage.manual.berlinMatch
+import com.jillesvangurp.kotlinopencage.manual.showOutput
+import com.jillesvangurp.kotlinopencage.results
+import io.ktor.client.HttpClient
+import io.ktor.client.engine.mock.MockEngine
+import io.ktor.client.engine.mock.respond
 import java.io.File
 import kotlin.test.Test
 
@@ -37,9 +45,32 @@ class ReadmeGenerationTest {
                 )
                 +"See [Geocoding](docs/geocoding.md) for search filters, location codes, and request options."
             }
+            section("Show an event in the venue's time zone") {
+                +"""
+                    Look up the venue's time zone and use it to display an event time stored in UTC.
+                    Add the `com.jillesvangurp.kotlinopencage.getString` import to the JVM example above
+                    and use the same `client` inside the coroutine.
+                    [More annotation examples](docs/annotations.md)
+                """.trimIndent()
+                HttpClient(MockEngine) {
+                    engine { addHandler { respond(berlinMatch) } }
+                }.use { http ->
+                    val client = OpencageClient(apiKey = "test-key", httpClient = http)
+                    showOutput(example(reIndent = false) {
+                        val venue = client.geocode(q = "52.5412544, 13.3907717")
+                            .results.firstOrNull()
+                        val zone = venue?.annotations.getString("timezone", "name")
+                        if (zone != null) {
+                            val start = java.time.Instant.parse("2027-07-14T16:00:00Z")
+                            val localStart = start.atZone(java.time.ZoneId.of(zone))
+                            println("${localStart.toLocalTime()} ${localStart.zone}")
+                        }
+                    })
+                }
+            }
             section("Geosearch") {
                 +"""
-                    Use `GeosearchClient` to suggest places and postcodes from partial input.
+                    Suggest a city or postcode while the user types in a map search box.
                     Create a separate `oc_gs_…` key in your OpenCage account and configure your domain there for browser requests.
                     [OpenCage Geosearch](https://github.com/OpenCageData/geosearch)
                 """.trimIndent()
@@ -58,10 +89,12 @@ class ReadmeGenerationTest {
                         searchClient.close()
                     }
                 }
+                +"Example suggestion"
+                mdCodeBlock("Berlin, Deutschland", "text")
                 +"""
                     Call `search` from a coroutine and debounce input in your UI before sending requests.
-                    Reuse the client across searches and close it when you're done. Use `type = "!village"` to exclude
-                    villages. The full response is available as `suggestions.raw`.
+                    Reuse the client across searches and close it when you're done.
+                    [Use the selected place on a map](docs/geosearch.md#use-the-selected-place)
                 """.trimIndent()
             }
             includeMdFile("outro.md")

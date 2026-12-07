@@ -116,3 +116,17 @@ Use `additionalRequestParams` with OpenCage wire names for options without a
 named argument. For example, `mapOf("address_only" to 1)` sends the same flag
 as `addressOnly = true`. Supply each parameter once.
 [OpenCage request parameters](https://opencagedata.com/api#optional-params)
+
+## Geocode a list of locations
+
+OpenCage accepts one location per API request. Read CSV or spreadsheet
+rows in your application, reuse the same client, and call
+`geocode(q = address)` for each row. Your
+application controls how many requests are in flight, paces requests
+to your plan's rate limit, and tracks results and failures per row.
+[OpenCage high-volume geocoding guide](https://opencagedata.com/guides/how-to-geocode-more-quickly) ·
+[Handling errors and quotas](http.md#handle-errors-and-quotas)
+
+For a one-off CSV or spreadsheet, upload the file in the OpenCage
+dashboard and download the processed rows.
+[OpenCage spreadsheet upload guide](https://opencagedata.com/tutorials/geocode-a-spreadsheet)

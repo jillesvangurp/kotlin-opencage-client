@@ -114,6 +114,21 @@ internal fun Kotlin4Example.geocoding(client: OpencageClient) {
             [OpenCage request parameters](https://opencagedata.com/api#optional-params)
         """.trimIndent()
     }
+    section("Geocode a list of locations") {
+        +"""
+            OpenCage accepts one location per API request. Read CSV or spreadsheet
+            rows in your application, reuse the same client, and call
+            `geocode(q = address)` for each row. Your
+            application controls how many requests are in flight, paces requests
+            to your plan's rate limit, and tracks results and failures per row.
+            [OpenCage high-volume geocoding guide](https://opencagedata.com/guides/how-to-geocode-more-quickly) ·
+            [Handling errors and quotas](http.md#handle-errors-and-quotas)
+
+            For a one-off CSV or spreadsheet, upload the file in the OpenCage
+            dashboard and download the processed rows.
+            [OpenCage spreadsheet upload guide](https://opencagedata.com/tutorials/geocode-a-spreadsheet)
+        """.trimIndent()
+    }
 }
 
 internal fun Kotlin4Example.results(client: OpencageClient) {
