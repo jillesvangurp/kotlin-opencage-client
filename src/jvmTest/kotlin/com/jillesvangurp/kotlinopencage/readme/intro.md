@@ -23,7 +23,7 @@ repositories {
 }
 
 dependencies {
-    implementation("com.jillesvangurp:kotlin-opencage-client:2.0.0")
+    implementation("com.jillesvangurp:kotlin-opencage-client:2.0.1")
     implementation("io.ktor:ktor-client-java:3.6.1")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.12.0")
     implementation("com.github.jillesvangurp:geogeometry:3.6.1")
